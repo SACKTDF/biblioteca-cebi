@@ -1,0 +1,6 @@
+© 2026 Unidad Educativa CEBI, Ambato (Ecuador). Todos los derechos reservados.
+
+Este sitio, su diseño, su código y su catálogo son de uso exclusivo de la Unidad Educativa CEBI.
+No se permite copiarlo, modificarlo ni publicarlo en otro lugar sin autorización escrita.
+
+Componentes de terceros: three.js (licencia MIT). Logotipos del IB: © International Baccalaureate Organization.

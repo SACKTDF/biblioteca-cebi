@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- © 2026 Unidad Educativa CEBI · Ambato, Ecuador. Todos los derechos reservados. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070d1a">
@@ -19,11 +20,33 @@
 
 <!-- ============ LOADER ============ -->
 <div id="loader" role="status">
+  <div class="ld-sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="ld-in">
-    <img src="img/cebi-shield.png" alt="" class="ld-shield">
+    <div class="ld-fly" aria-hidden="true">
+      <svg class="baby" viewBox="0 0 200 150" width="210" height="158">
+        <defs><linearGradient id="bdB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5c96"/><stop offset="1" stop-color="#173559"/></linearGradient>
+        <linearGradient id="bdW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd08a"/><stop offset="1" stop-color="#05783f"/></linearGradient></defs>
+        <g class="bd-wing bd-wb"><path d="M96 70 C70 20 40 14 22 26 C40 30 44 40 40 50 C54 46 60 54 58 64 C72 58 84 64 96 70Z" fill="url(#bdW)" opacity=".75"/></g>
+        <path class="bd-tail" d="M62 96 C36 100 22 88 14 72 C12 90 22 110 46 114 C56 116 66 112 72 106Z" fill="url(#bdB)"/>
+        <path d="M10 66 l8 -12 l6 14z" fill="#d4b26a"/>
+        <ellipse cx="92" cy="96" rx="36" ry="27" fill="url(#bdB)"/>
+        <ellipse cx="96" cy="104" rx="22" ry="15" fill="#ecd08d"/>
+        <path d="M82 100h28M84 107h24M88 114h16" stroke="#d4b26a" stroke-width="2" stroke-linecap="round"/>
+        <ellipse class="bd-leg" cx="78" cy="122" rx="8" ry="6" fill="#173559"/><ellipse class="bd-leg l2" cx="106" cy="123" rx="8" ry="6" fill="#173559"/>
+        <g class="bd-head"><path d="M128 40 l6 -16 l6 15z M150 38 l8 -14 l3 17z" fill="#d4b26a"/>
+          <circle cx="142" cy="62" r="27" fill="url(#bdB)"/><ellipse cx="163" cy="70" rx="14" ry="11" fill="#2b5c96"/>
+          <circle cx="168" cy="66" r="1.8" fill="#0b1424"/><circle cx="160" cy="65" r="1.8" fill="#0b1424"/>
+          <circle cx="138" cy="56" r="9" fill="#fff"/><circle class="bd-eye" cx="140" cy="57" r="5" fill="#0b1424"/><circle cx="142" cy="55" r="1.8" fill="#fff"/>
+          <path d="M154 78 q8 5 16 0" stroke="#0b1424" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="128" cy="70" r="5" fill="#ff9d8a" opacity=".55"/></g>
+        <g class="bd-wing"><path d="M96 78 C82 26 52 8 26 12 C42 22 46 34 42 46 C58 42 66 52 62 64 C76 60 88 68 96 78Z" fill="url(#bdW)"/><path d="M96 78 C80 50 60 30 26 12 M96 78 C78 58 62 50 42 46" stroke="#045c31" stroke-width="2" fill="none"/></g>
+        <g class="bd-puff"><circle cx="186" cy="72" r="4" fill="#74e3b0"/><circle cx="194" cy="66" r="3" fill="#ecd08d"/><circle cx="196" cy="76" r="2.4" fill="#74e3b0"/></g>
+      </svg>
+    </div>
     <h1>Biblioteca CEBI</h1>
     <p id="ld-msg">Despertando a Draco, el dragón guardián…</p>
     <div class="ld-bar"><i id="ld-bar"></i></div>
+    <p class="ld-tip" id="ld-tip"></p>
     <button class="btn gold" id="ld-skip" hidden>Entrar sin esperar</button>
   </div>
 </div>
@@ -50,7 +73,9 @@
 
   <div class="hud-r">
     <div class="sync" id="sync"><i></i><span>Conectando…</span></div>
-    <button class="ibtn" id="soundBtn" aria-pressed="false" title="Sonido"><svg data-i="soundOff"></svg><span class="sr">Sonido</span></button>
+    <button class="ibtn" id="followBtn" aria-pressed="true" title="Draco te sigue"><svg data-i="paw"></svg><span class="sr">Draco te sigue</span></button>
+    <button class="ibtn" id="musicBtn" aria-pressed="false" title="Música de fondo"><svg data-i="music"></svg><span class="sr">Música de fondo</span></button>
+    <button class="ibtn" id="soundBtn" aria-pressed="false" title="Sonido y voz de Draco"><svg data-i="soundOff"></svg><span class="sr">Sonido y voz de Draco</span></button>
     <button class="ibtn" id="a11yBtn" aria-expanded="false" aria-controls="a11yPanel" title="Accesibilidad y apoyo NEE"><svg data-i="a11y"></svg><span class="sr">Accesibilidad</span></button>
     <button class="ibtn lib" id="toolsBtn" title="Herramientas del bibliotecario"><svg data-i="gear"></svg><span class="sr">Herramientas</span></button>
     <button class="mode" id="modeBtn"><svg data-i="user"></svg><span>Estudiante</span></button>
@@ -62,10 +87,12 @@
   <button data-go="inicio"><kbd>1</kbd><svg data-i="castle"></svg><span>Explorar</span></button>
   <button data-go="catalogo"><kbd>2</kbd><svg data-i="books"></svg><span>Catálogo</span></button>
   <button data-go="descubridor"><kbd>3</kbd><svg data-i="compass"></svg><span>Descubridor</span></button>
-  <button data-go="mapa"><kbd>4</kbd><svg data-i="map"></svg><span>Mapa</span></button>
-  <button data-go="prestamos" class="lib"><kbd>5</kbd><svg data-i="swap"></svg><span>Préstamos</span></button>
-  <button data-go="inventario" class="lib"><kbd>6</kbd><svg data-i="clip"></svg><span>Inventario</span></button>
-  <button data-go="reportes" class="lib"><kbd>7</kbd><svg data-i="chart"></svg><span>Reportes</span></button>
+  <button data-go="leer"><kbd>4</kbd><svg data-i="bookOpen"></svg><span>Leer</span></button>
+  <button data-go="juegos"><kbd>5</kbd><svg data-i="gamepad"></svg><span>Juegos</span></button>
+  <button data-go="mapa"><kbd>6</kbd><svg data-i="map"></svg><span>Mapa</span></button>
+  <button data-go="prestamos" class="lib"><kbd>7</kbd><svg data-i="swap"></svg><span>Préstamos</span></button>
+  <button data-go="inventario" class="lib"><kbd>8</kbd><svg data-i="clip"></svg><span>Inventario</span></button>
+  <button data-go="reportes" class="lib"><kbd>9</kbd><svg data-i="chart"></svg><span>Reportes</span></button>
 </nav>
 
 <!-- 3D interaction overlays -->
@@ -81,14 +108,15 @@
   <section class="view" id="v-inicio">
     <div class="hero">
       <div class="eyebrow">Unidad Educativa CEBI · Colegio del Mundo IB</div>
-      <h1>La Biblioteca<br>del <em>Dragón</em></h1>
-      <p class="lead">Busca arriba, toca un estante para curiosear sus libros o haz clic en <b>Draco</b> para que te cuente algo que no sabías.</p>
+      <h1>La Biblioteca del <em>Dragón</em></h1>
+      <p class="lead">Mueve el cursor y <b>Draco</b> te sigue, caminando o volando. Tócalo, levántalo o pídele un libro.</p>
+      <div class="quick" id="quick">
+        <button class="qa" id="qaSurprise"><svg data-i="dice"></svg><span><b>Libro sorpresa</b><small>Draco elige por ti</small></span></button>
+        <button class="qa" id="qaRec"><svg data-i="wand"></svg><span><b>¿Qué leo hoy?</b><small>3 preguntas y listo</small></span></button>
+        <button class="qa" id="qaBag"><svg data-i="heart"></svg><span><b>Mi mochila</b><small id="bagN">Tus libros guardados</small></span></button>
+      </div>
       <div class="hero-stats" id="homeStats"></div>
     </div>
-    <aside class="quests" id="quests" aria-label="Misiones">
-      <div class="quests-h"><svg data-i="flag"></svg><b>Misiones</b><span id="questN">0/5</span></div>
-      <ol id="questList"></ol>
-    </aside>
   </section>
 
   <!-- CATALOGO -->
@@ -138,6 +166,27 @@
             <p class="note">Enlaces a buscadores gratuitos. Revisa autor, fecha y revista; prioriza artículos revisados por pares.</p></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- LEER EN LINEA -->
+  <section class="view" id="v-leer" aria-labelledby="l-t">
+    <div class="tome">
+      <div class="tome-h"><div><div class="eyebrow">Libros libres para leer aquí mismo</div><h2 id="l-t">Sala de lectura</h2></div><button class="x" data-go="inicio" aria-label="Cerrar"><svg data-i="x"></svg></button></div>
+      <form class="bigsearch" id="readForm" role="search"><svg data-i="search"></svg><label class="sr" for="readQ">Buscar un libro para leer</label>
+        <input id="readQ" placeholder="Ej.: fábulas, Julio Verne, leyendas, Juan Montalvo"><button class="btn pri" type="submit"><svg data-i="bookOpen"></svg>Buscar</button></form>
+      <div class="chips" id="readChips"></div>
+      <div id="readRecent"></div>
+      <div id="readRes"></div>
+      <p class="note">Son libros de dominio público o de acceso abierto del Internet Archive. Se abren dentro de esta página y necesitan conexión a internet.</p>
+    </div>
+  </section>
+
+  <!-- JUEGOS -->
+  <section class="view" id="v-juegos" aria-labelledby="j-t">
+    <div class="tome">
+      <div class="tome-h"><div><div class="eyebrow">Preescolar y PEP · sin tiempo ni castigos</div><h2 id="j-t">Juegos de Draco</h2></div><button class="x" data-go="inicio" aria-label="Cerrar"><svg data-i="x"></svg></button></div>
+      <div id="gameRoot"></div>
     </div>
   </section>
 
@@ -224,12 +273,45 @@
     <label class="tgl"><input type="checkbox" id="aCalm"><span>Modo calma <small>(sin brillos, polvo ni movimientos rápidos)</small></span></label>
     <label class="tgl"><input type="checkbox" id="aSimple"><span>Modo sencillo <small>(oculta el mundo 3D, botones grandes)</small></span></label>
     <label class="tgl"><input type="checkbox" id="aSpeak"><span>Leer en voz alta <small>(fichas de libros y mensajes de Draco)</small></span></label>
+    <div class="a11y-row"><span>Voz</span><div class="seg" id="aVoice"><button data-v="f">Mujer</button><button data-v="m">Hombre</button></div></div>
+    <div class="a11y-row"><label for="aVoiceSel">Voz del equipo</label><select class="inp" id="aVoiceSel" style="max-width:210px;min-height:40px;padding:6px 10px"></select></div>
+    <p class="note" id="aVoiceNote" style="margin:-4px 0 4px"></p>
     <div class="a11y-row"><span>Velocidad de voz</span><input type="range" id="aRate" min="0.6" max="1.4" step="0.1" value="0.95" aria-label="Velocidad de voz"></div>
     <div class="a11y-row"><span>Calidad gráfica</span><div class="seg" id="aFx"><button data-v="low">Baja</button><button data-v="mid">Media</button><button data-v="high">Alta</button></div></div>
+    <button class="btn sec sm" id="aTut">Repetir el tutorial de Draco</button>
     <button class="btn sec sm" id="aReset">Restablecer</button>
   </div>
-  <p class="note">Atajos: <kbd>/</kbd> buscar · <kbd>1</kbd>–<kbd>7</kbd> secciones · <kbd>Esc</kbd> cerrar. Todo funciona con teclado y lector de pantalla.</p>
+  <p class="note">Atajos: <kbd>/</kbd> buscar · <kbd>1</kbd>–<kbd>9</kbd> secciones · <kbd>Esc</kbd> cerrar. Todo funciona con teclado y lector de pantalla.</p>
 </aside>
+
+<!-- ============ CAMERA CONTROLS ============ -->
+<div class="camctl" id="camctl" role="group" aria-label="Girar la vista">
+  <button data-cam="left" title="Girar a la izquierda" aria-label="Girar a la izquierda"><svg data-i="rotL"></svg></button>
+  <button data-cam="out" title="Alejar" aria-label="Alejar"><svg data-i="minus"></svg></button>
+  <button data-cam="reset" title="Vista inicial" aria-label="Vista inicial"><svg data-i="target"></svg></button>
+  <button data-cam="in" title="Acercar" aria-label="Acercar"><svg data-i="plus"></svg></button>
+  <button data-cam="right" title="Girar a la derecha" aria-label="Girar a la derecha"><svg data-i="rotR"></svg></button>
+  <span class="camhint">Arrastra para girar 360°</span>
+</div>
+
+<!-- ============ TUTORIAL ============ -->
+<div id="tut" hidden>
+  <i class="tut-s" id="tutT"></i><i class="tut-s" id="tutL"></i><i class="tut-s" id="tutR"></i><i class="tut-s" id="tutB"></i>
+  <div class="tut-ring" id="tutRing"></div>
+  <div class="tut-hand" id="tutHand" aria-hidden="true"><i class="tut-trail"></i><i class="tut-trail t2"></i>
+    <svg viewBox="0 0 96 120" width="84" height="105"><g stroke="#151515" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M30 96 h40 a8 8 0 0 1 8 8 v6 a6 6 0 0 1 -6 6 h-44 a6 6 0 0 1 -6 -6 v-6 a8 8 0 0 1 8 -8z" fill="#ffd54a"/>
+      <path d="M40 14 a9 9 0 0 1 18 0 v34 c4 -5 13 -4 15 2 c5 -3 12 0 12 7 v22 c0 12 -8 19 -20 19 h-22 c-9 0 -14 -5 -19 -13 l-12 -19 c-3 -6 4 -12 10 -7 l18 13z" fill="#fff"/>
+      <path d="M58 50 v10 M73 54 v9" fill="none" stroke-width="4"/><path d="M38 82 v9 M50 82 v9 M62 82 v9" fill="none" stroke-width="3.5"/></g></svg></div>
+  <div class="tut-card" id="tutCard" role="dialog" aria-live="polite"><div class="tut-step" id="tutStep"></div><p id="tutText"></p><div class="tut-a"><button class="btn sec sm" id="tutSkip">Saltar tutorial</button></div></div>
+</div>
+
+<!-- ============ READER ============ -->
+<div id="reader" hidden role="dialog" aria-modal="true" aria-label="Lector">
+  <div class="rd-bar"><button class="btn sec sm" id="rdClose"><svg data-i="x"></svg>Cerrar</button><b id="rdTitle"></b><span class="rd-sp"></span>
+    <a class="btn sec sm" id="rdOpen" target="_blank" rel="noopener"><svg data-i="ext"></svg>Abrir aparte</a><button class="btn gold sm" id="rdDone"><svg data-i="check"></svg>Ya lo leí</button></div>
+  <iframe id="rdFrame" title="Libro" allowfullscreen referrerpolicy="no-referrer"></iframe>
+</div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
@@ -247,10 +329,6 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-<script src="js/store-sheets.js"></script>
-<script src="js/app.js"></script>
-<script src="js/features.js"></script>
-<script src="js/world.js"></script>
-<script src="js/boot.js"></script>
+<script src="js/app.min.js"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 /* =========================================================
    Configuración de la Biblioteca CEBI
-   Edita estos valores y vuelve a subir el archivo a GitHub.
+   Edita estos valores y vuelve a subir el archivo.
+   La guía paso a paso está en CONFIGURAR.md.
    ========================================================= */
 window.CEBI_CONFIG = {
   colegio: 'Unidad Educativa CEBI',
@@ -10,13 +11,42 @@ window.CEBI_CONFIG = {
   diasEstudiante: 7,
   diasDocente: 15,
 
-  // --- Base de datos compartida (opcional) ---
-  // Sin esto, cada computador guarda sus préstamos solo en su navegador.
-  // Para que TODOS los computadores de la biblioteca compartan los mismos datos,
-  // sigue la guía de README.md («Conectar con Google Sheets») y pega aquí:
-  SHEETS_URL: '',   // ej.: 'https://script.google.com/macros/s/AKfy.../exec'
-  SHEETS_KEY: '',   // la misma clave que pusiste en Code.gs
+  // --- 1. Base de datos compartida, cuentas y respaldos (Firebase, gratis) ---
+  // Pega aquí los datos de tu proyecto (Firebase → Configuración del proyecto → Tus apps → Web).
+  // Si lo dejas vacío, la app funciona en "modo local" (cada computador guarda sus datos).
+  firebase: {
+    apiKey: '',
+    authDomain: '',        // ej.: 'biblioteca-cebi.firebaseapp.com'
+    projectId: '',         // ej.: 'biblioteca-cebi'
+    appId: '',
+    // Correo(s) del administrador principal. Debe ser el MISMO que pusiste en firestore.rules.
+    admins: ['tu.correo@cebi.edu.ec'],
+    // Botones de inicio de sesión: 'google', 'microsoft' o ambos.
+    providers: ['google', 'microsoft'],
+    // Solo para Microsoft: 'common' acepta cualquier cuenta; o el ID del directorio del colegio.
+    microsoftTenant: 'common'
+  },
+
+  // --- 2. Voces naturales (opcional) ---
+  // Voces neuronales de Microsoft con acento ecuatoriano: Andrea (mujer) y Luis (hombre).
+  // Opción A (recomendada): proxy en Google Apps Script → la clave queda oculta. Pega la URL /exec.
+  // Opción B: clave de Azure directa (más simple; la clave queda visible en el código).
+  voz: {
+    proxyUrl: '',          // ej.: 'https://script.google.com/macros/s/AKfy.../exec'
+    azureKey: '',          // solo para la opción B
+    azureRegion: 'eastus', // región de tu recurso de Azure Speech
+    mujer: 'es-EC-AndreaNeural',
+    hombre: 'es-EC-LuisNeural'
+  },
+
+  // --- Antiguo: Google Sheets (se mantiene por compatibilidad; Firebase lo reemplaza) ---
+  SHEETS_URL: '',
+  SHEETS_KEY: '',
 
   // Portadas y datos de libros desde la web (Open Library / Google Books)
-  portadasWeb: true
+  portadasWeb: true,
+
+  // Sala de lectura: true = los estudiantes pueden escribir cualquier búsqueda;
+  // false = solo ven los temas sugeridos (Cuentos, Fábulas, Leyendas...).
+  lecturaLibre: true
 };

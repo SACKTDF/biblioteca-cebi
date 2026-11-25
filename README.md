@@ -4,30 +4,28 @@ Buscador de libros en 3D para la Unidad Educativa CEBI (Colegio del Mundo del IB
 
 ## Qué hace
 
-- **Catálogo** de 4.686 títulos (7.586 ejemplares). Se puede buscar por título, autor, editorial, ISBN, área, tema, código o ubicación, y filtrar por colección, área, estante, idioma, estado y "lectura fácil (NEE)".
-- **Mundo 3D**: once estantes con los libros reales de cada hilera. Pasa el cursor sobre un lomo para ver el título y haz clic para abrir la ficha. Clic en un estante para explorarlo, en el escudo para conocer el colegio y en los banderines para ver los programas del IB (PEP, PAI, PD, Perfil de la comunidad de aprendizaje, Continuo del IB). Los faroles se encienden y apagan con un clic.
-- **Descubridor**: busca en el catálogo físico (disponible / no disponible, con estante y hilera) y en repositorios abiertos en vivo: Open Library, OpenAlex y Project Gutenberg. También incluye enlaces a otros repositorios gratuitos.
-- **Préstamos y devoluciones** con fecha de entrega (7 días para estudiantes y 15 para docentes, se cambia en `js/config.js`), historial y vencidos.
-- **Inventario**: estado físico, "¿funciona?", ingresos de libros nuevos y bitácora de movimientos.
-- **Reportes imprimibles** en cualquier momento: préstamos activos (quién tiene cada libro), vencidos (pendientes), historial por fechas, movimientos y libros fuera de servicio. Todos con espacio para firmas. También exportan a CSV.
-- **Portadas**: se descargan automáticamente de Open Library por ISBN. Si no hay portada se genera una con los colores del libro, y el bibliotecario puede pegar la URL de cualquier imagen ("Cambiar portada").
-- **Juego**: escamas del saber (XP), niveles, misiones e insignias para motivar la lectura.
+- **Mundo 3D**: once estantes de madera con los libros reales de cada hilera, escudo, banderines del IB y faroles. Todo se puede tocar.
+- **Draco**: camina o vuela detrás del cursor, se deja levantar y soltar (arrástralo), cuenta datos curiosos de todo el mundo, suelta dichos ecuatorianos y se enoja si lo molestan mucho. Con el sonido encendido habla en voz alta.
+- **Tutorial guiado**: la primera vez Draco pregunta si quieres el tutorial. Si aceptas, la pantalla se oscurece y una mano enguantada señala cada paso. Se repite desde el panel de accesibilidad.
+- **Catálogo** de 4.686 títulos con búsqueda por cualquier dato y filtros.
+- **Portadas**: la app busca la portada real de cada libro que aparece en pantalla (Open Library y Google Books, por ISBN o por título y autor). Si no existe en internet dibuja una, y el bibliotecario puede tomarle una foto al libro ("Cambiar portada").
+- **Descubridor**: catálogo físico más repositorios abiertos.
+- **Sala de lectura (Leer)**: libros de dominio público del Internet Archive que se abren y se leen dentro de la misma página.
+- **Juegos de Draco**: siete juegos para Preescolar y PEP con tres niveles (memoria de portadas, huevos de Draco, contar libros, la letra escondida, arma el título, de la A a la Z, ¿dónde vive el libro?). Sin tiempo ni castigos, con pistas y voz.
+- **Libro sorpresa**, **¿Qué leo hoy?** (tres preguntas y Draco recomienda) y **Mi mochila** (libros guardados y leídos).
+- **Música de fondo** de aire andino, generada por la propia página (no usa grabaciones, así que no tiene derechos de autor).
+- **Préstamos, inventario y reportes imprimibles** en modo Bibliotecario.
 
-## Accesibilidad (NEE)
+## Voz
 
-Botón ♿ arriba a la derecha:
+En el panel de accesibilidad se elige voz de **mujer** u **hombre**. La app usa las voces del equipo y prefiere, en este orden: Ecuador, Colombia o Perú, resto de Latinoamérica, España. **Microsoft Edge** trae las voces naturales «Andrea» y «Luis» de Ecuador; en Chrome la voz suele ser español latino genérico.
 
-- tamaño de texto;
-- letra Lexend (más legible, ayuda con dislexia);
-- más espaciado;
-- alto contraste;
-- regla de lectura que sigue al cursor;
-- modo calma (sin movimiento ni brillos);
-- modo simple (oculta el 3D);
-- lectura en voz alta de las fichas;
-- calidad de efectos.
+## Proteger el código
 
-El filtro "Lectura fácil" muestra libros cortos o ilustrados. Toda la app se usa con teclado: `/` busca, `1`–`7` cambia de sección y `Esc` cierra.
+Toda página web entrega su código al navegador, así que no se puede ocultar por completo. Esta carpeta ya viene con el código **minificado** (ilegible para copiar y modificar con facilidad), con aviso de derechos reservados y con `LICENSE.txt`. Para que nadie vea el repositorio:
+
+- **Netlify** o **Cloudflare Pages** (gratis): arrastra esta carpeta a su panel y queda publicada sin repositorio público.
+- **GitHub**: el repositorio puede ser privado, pero GitHub Pages con repositorio privado requiere plan de pago.
 
 ## Publicar en GitHub Pages
 
@@ -39,22 +37,14 @@ El filtro "Lectura fácil" muestra libros cortos o ilustrados. Toda la app se us
 
 ## Dónde se guardan los datos
 
-**Por defecto** (sin configurar nada) los préstamos y cambios se guardan **en el navegador del computador de la biblioteca** (localStorage). Esto funciona bien con un solo computador. Haz copias desde **Herramientas → Respaldo JSON**.
+- **Sin configurar**: modo local. Cada computador guarda sus préstamos en su navegador.
+- **Con Firebase (recomendado, gratis)**: hay cuentas con correo del colegio y tres roles (administrador, bibliotecario y lector), una base compartida en tiempo real y respaldos automáticos diarios. Los estudiantes no necesitan cuenta y nunca ven quién tiene un libro.
 
-**Para compartir datos entre varios computadores** se usa Google Sheets, que es gratis:
-
-1. Crea una hoja de cálculo en Google Drive y entra a **Extensiones → Apps Script**.
-2. Pega el contenido de `apps-script/Code.gs` y cambia la constante `CLAVE` por una contraseña propia.
-3. Haz clic en **Implementar → Nueva implementación → Aplicación web**, con "Ejecutar como: yo" y "Quién tiene acceso: cualquier persona". Copia la URL que termina en `/exec`.
-4. En `js/config.js` completa `SHEETS_URL` con esa URL y `SHEETS_KEY` con la misma clave. Sube el cambio a GitHub.
-
-La app se sincroniza cada 30 segundos y el indicador de arriba muestra "Google Sheets".
-
-> Como el repositorio es público, cualquiera puede ver la clave en `config.js`. Úsala solo para la biblioteca y no la reutilices en otras cuentas.
+La guía paso a paso está en **CONFIGURAR.md**, junto con la de voces naturales de hombre y mujer.
 
 ## Modo bibliotecario
 
-El botón de la esquina superior derecha cambia entre **Estudiante** y **Bibliotecario**. Préstamos, inventario, reportes y herramientas solo aparecen en modo bibliotecario.
+Con Firebase, el botón de la esquina superior derecha es **Iniciar sesión**, y solo las cuentas del personal pueden entrar al modo bibliotecario. En modo local, ese botón cambia entre **Estudiante** y **Bibliotecario**. Préstamos, inventario, reportes y herramientas solo aparecen en modo bibliotecario.
 
 ## Completar datos desde la web
 
@@ -70,10 +60,7 @@ El catálogo está en `data/books.js`. Para libros nuevos usa **Inventario → I
 index.html          interfaz
 css/styles.css      estilos (juego, NEE, impresión)
 js/config.js        ajustes del colegio (días de préstamo, Google Sheets)
-js/app.js           catálogo, préstamos, inventario, reportes, descubridor
-js/features.js      portadas, juego, Draco, accesibilidad, impresión, omnibox
-js/world.js         mundo 3D (three.js r128)
-js/store-sheets.js  conexión opcional a Google Sheets
+js/app.min.js       toda la aplicación (minificada)
 apps-script/Code.gs servidor gratuito en Google Sheets
 data/books.js       catálogo
 img/                escudo CEBI, logos IB

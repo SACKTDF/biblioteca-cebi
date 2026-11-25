@@ -1,0 +1,35 @@
+name: Desplegar ZIP de la Biblioteca
+
+# Cuando se sube biblioteca-cebi-web.zip a la raíz, esta acción lo descomprime,
+# reemplaza los archivos de la app y borra el ZIP. Sirve para futuras actualizaciones.
+on:
+  push:
+    branches: [main]
+    paths: ['biblioteca-cebi-web.zip']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reemplazar archivos con el contenido del ZIP
+        run: |
+          set -e
+          test -f biblioteca-cebi-web.zip || { echo "No hay ZIP"; exit 0; }
+          mv biblioteca-cebi-web.zip /tmp/app.zip
+          git rm -r -q --ignore-unmatch -- . ':(exclude).github'
+          unzip -o -q /tmp/app.zip -d .
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar Biblioteca CEBI desde biblioteca-cebi-web.zip"
+          git push
+      - name: Publicar en GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true

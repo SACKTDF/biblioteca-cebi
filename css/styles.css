@@ -618,3 +618,14 @@ body.view-mapa .camctl{left:50%;right:auto;transform:translateX(-50%);bottom:cal
 .bk-row small{display:block;color:var(--ink-3);font-size:12.5px}.bk-row span{display:flex;gap:6px;flex-shrink:0}
 .st-form{display:grid;grid-template-columns:1.4fr 1fr auto auto;gap:8px;margin-top:10px}
 @media (max-width:700px){.st-form{grid-template-columns:1fr 1fr}.camhint{display:none}.camctl{right:8px}}
+
+.scanbox{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:1px dashed rgba(116,227,176,.55);background:rgba(22,168,100,.10);margin-bottom:14px}
+.scanbox>svg{width:38px;height:38px;color:var(--emerald-l);flex-shrink:0;animation:scanpulse 2.2s ease-in-out infinite}
+.scanbox b{display:block}.scanbox small{display:block;color:var(--ink-2);font-size:13px;line-height:1.4}.scanbox>div{flex:1;min-width:0}
+.scanbox.sm{padding:10px 12px}.scanbox.sm>svg{width:30px;height:30px}
+@keyframes scanpulse{50%{opacity:.55}}
+body.a-calm .scanbox>svg{animation:none}
+.prog{height:8px;border-radius:8px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--emerald-l));border-radius:8px;transition:width .4s var(--ease-out)}
+.pt-form{display:grid;grid-template-columns:1.3fr 1.4fr 1fr 1fr 1fr auto;gap:8px}
+@media (max-width:900px){.pt-form{grid-template-columns:1fr 1fr}}
+#lPatDD{top:100%}

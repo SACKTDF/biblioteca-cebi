@@ -43,6 +43,13 @@ window.CEBI_CONFIG = {
   SHEETS_URL: '',
   SHEETS_KEY: '',
 
+  // --- 3. Etiquetas con código de barras (impresora Zebra ZD220) ---
+  // Tamaño del rollo de etiquetas en milímetros (ancho × alto).
+  etiqueta: { ancho: 50, alto: 25 },
+
+  // --- 4. Correos automáticos de préstamo ---
+  // Se configuran en Google Apps Script (apps-script/Correos.gs). Ver CONFIGURAR.md, sección 3.
+
   // Portadas y datos de libros desde la web (Open Library / Google Books)
   portadasWeb: true,
 

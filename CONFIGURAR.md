@@ -1,9 +1,11 @@
 # Configurar la Biblioteca CEBI
 
-Hay dos configuraciones opcionales. Sin ninguna de las dos, la app sigue funcionando en **modo local**: cada computador guarda sus préstamos y la voz es la del navegador.
+Hay cuatro configuraciones. Sin ninguna, la app sigue funcionando en **modo local**: cada computador guarda sus préstamos y la voz es la del navegador.
 
 1. **Cuentas, roles, base de datos compartida y respaldos** (Firebase, gratis). Toma unos 20 minutos.
 2. **Voces naturales** de hombre y mujer con acento ecuatoriano (Azure Speech, plan gratuito). Toma unos 15 minutos.
+3. **Correos automáticos** de salida, recordatorio 24 h antes y devolución (Google Apps Script, gratis). Necesita el punto 1. Toma unos 10 minutos.
+4. **Lector Zebra DS2278 e impresora Zebra ZD220**. Toma unos 10 minutos.
 
 Todos los cambios se hacen en `js/config.js`. Después de editarlo, vuelve a subir el archivo a GitHub o Netlify.
 
@@ -134,3 +136,66 @@ Pega la clave directo: `voz: { azureKey: 'TU_CLAVE', azureRegion: 'eastus', … 
 ### Si no configuras nada
 
 Usa **Microsoft Edge** en los computadores de la biblioteca. Edge ya trae «Andrea» y «Luis» de Ecuador con calidad natural, y la app los elige solos.
+
+---
+
+## 3. Correos automáticos a quien se lleva un libro
+
+Cuando se registra una salida con correo, la persona recibe:
+
+| Momento | Correo |
+|---|---|
+| Al registrar la salida (o renovar) | Qué libro lleva, fecha y hora de salida, y hasta qué día lo tiene |
+| 24 horas antes del plazo | Recordatorio para acercarse a la biblioteca |
+| El día siguiente al plazo | Aviso de libro vencido (se puede apagar) |
+| Al devolverlo | Confirmación de devolución |
+
+El plazo vence a las **16:00** del día marcado en «Devolver hasta» (se cambia en `HORA_CIERRE`). Un robot de Google revisa cada 5 minutos, así que los correos salen aunque ningún computador de la biblioteca esté encendido. En la lista de préstamos aparece un sobre con el estado de cada correo.
+
+### Paso 1 · Publicar las reglas nuevas
+En Firebase → Firestore → Reglas, pega otra vez el contenido de `firebase/firestore.rules` y pulsa **Publicar** (se añadieron `patrons` y `notif`).
+
+### Paso 2 · Crear el script
+1. Con **la misma cuenta de Google dueña del proyecto Firebase**, entra a https://script.google.com y crea un proyecto llamado «Biblioteca CEBI · Correos».
+2. Engranaje (Configuración del proyecto) → marca **Mostrar el archivo de manifiesto «appsscript.json»**.
+3. Reemplaza `Código.gs` por el contenido de `apps-script/Correos.gs`, y `appsscript.json` por el de `apps-script/appsscript.json`.
+4. Arriba de `Correos.gs` cambia `PROYECTO` por el ID de tu proyecto Firebase (el mismo `projectId` de `config.js`). Opcional: `NOMBRE_REMITENTE` y `RESPONDER_A` (el correo de la biblioteca, para que las respuestas lleguen ahí).
+
+### Paso 3 · Probar y encender
+1. Elige la función **probarCorreo** y pulsa **Ejecutar**. Google pide permisos: acepta (si dice «app no verificada», entra en *Configuración avanzada → Ir a…*). Te llega un correo de prueba.
+2. Elige **instalar** y pulsa **Ejecutar**. Desde ese momento revisa cada 5 minutos.
+3. Para apagarlo: ejecuta **desinstalar**.
+
+### Cupo diario
+- Cuenta de Gmail normal: unos **100 correos al día**.
+- Cuenta institucional de Google Workspace (por ejemplo `@cebi.edu.ec` si el colegio usa Google): **1 500 al día**. Se recomienda usar esta.
+- Si un correo rebota 3 veces (dirección mal escrita), el script deja de intentarlo y la lista lo marca en rojo.
+
+### Directorio de usuarios
+En Préstamos → **Usuarios** se pueden cargar estudiantes, docentes y administrativos desde un CSV (columnas: Nombre, Correo, Tipo, Curso, Código). Hay botón para bajar la plantilla. Al escribir el nombre o escanear el carnet, el correo se completa solo. Si se presta a alguien nuevo con correo, se guarda solo en el directorio.
+
+---
+
+## 4. Lector Zebra DS2278 e impresora Zebra ZD220
+
+### Lector DS2278 + base CR2278
+1. Conecta la base al computador por USB y coloca el lector en la base unos segundos (se empareja solo).
+2. Viene de fábrica como **teclado USB (HID) con Enter al final**, que es lo que la app necesita. Si alguna vez se configuró distinto, escanea en la guía rápida del lector los códigos «USB HID Keyboard» y «Add Enter Key (Carriage Return)».
+3. Prueba: abre el Bloc de notas y escanea un libro; debe aparecer el código y saltar de línea.
+
+No hace falta instalar nada en la app. Con el rol de bibliotecario, el escaneo funciona en cualquier pantalla:
+
+| Dónde estás | Qué hace el escaneo |
+|---|---|
+| Préstamos | Si el libro está en la biblioteca, lo prepara para préstamo; si está fuera, abre la devolución (Enter confirma) |
+| Préstamos, carnet | Completa nombre, correo y curso |
+| Inventario → Conteo con escáner | Marca el libro como verificado y avisa si pertenece a otro estante |
+| Un ISBN que no está en el catálogo | Abre «Nuevo ingreso» con título, autor y editorial buscados en internet |
+| Cualquier otra pantalla | Abre la ficha del libro |
+
+### Impresora ZD220
+1. Instala el driver «ZDesigner ZD220» desde zebra.com (Soporte → ZD220 → Drivers).
+2. En Windows → Impresoras → ZDesigner ZD220 → Preferencias de impresión → **Tamaño de etiqueta**: el del rollo (la app asume **50 × 25 mm**; si el rollo es otro, cambia `etiqueta: { ancho, alto }` en `config.js`). Oscuridad: 15–20. Calibra la impresora (mantener el botón hasta 2 parpadeos).
+3. En la app: Préstamos → **Etiquetas** → «Etiqueta de prueba». Al imprimir, elige la ZD220, márgenes **Ninguno**, escala 100 %.
+
+Cada ejemplar tiene su código (ej. `PAI0123E02` = PAI-0123, ejemplar 2). Se pueden imprimir por estante, por ingresos desde una fecha, por búsqueda o escaneando. Los libros nuevos reciben el código `NUE-0001`, `NUE-0002`… y la app ofrece imprimir su etiqueta al guardarlos.

@@ -39,6 +39,15 @@ service cloud.firestore {
     match /log/{mes} {
       allow read, write: if esPersonal();
     }
+    // Directorio de usuarios (nombres y correos): solo el personal.
+    match /patrons/{doc} {
+      allow read, write: if esPersonal();
+    }
+    // Registro de correos enviados: lo escribe el script de avisos (Apps Script), el personal solo lo lee.
+    match /notif/{mes} {
+      allow read: if esPersonal();
+      allow write: if false;
+    }
     match /meta/{doc} {
       allow read, write: if esPersonal();
     }

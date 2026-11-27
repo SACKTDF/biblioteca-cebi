@@ -15,6 +15,10 @@ Buscador de libros en 3D para la Unidad Educativa CEBI (Colegio del Mundo del IB
 - **Libro sorpresa**, **¿Qué leo hoy?** (tres preguntas y Draco recomienda) y **Mi mochila** (libros guardados y leídos).
 - **Música de fondo** de aire andino, generada por la propia página (no usa grabaciones, así que no tiene derechos de autor).
 - **Préstamos, inventario y reportes imprimibles** en modo Bibliotecario.
+- **Lector de códigos Zebra DS2278**: préstamo y devolución escaneando, carnet que completa los datos, ingreso de libros nuevos por ISBN y conteo de inventario por estante.
+- **Etiquetas con código de barras** para la impresora Zebra ZD220, una por ejemplar.
+- **Correos automáticos**: aviso de salida, recordatorio 24 horas antes del plazo, aviso de vencido y confirmación de devolución (ver CONFIGURAR.md, sección 3).
+- **Directorio de usuarios** (estudiantes, docentes, administrativos) importable desde CSV.
 
 ## Voz
 

@@ -1,0 +1,17 @@
+{
+ "name": "Biblioteca CEBI — El Dragón del Saber",
+ "short_name": "Biblioteca CEBI",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#07130f",
+ "theme_color": "#0b3d2a",
+ "lang": "es-EC",
+ "icons": [
+  {
+   "src": "./img/cebi-shield.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

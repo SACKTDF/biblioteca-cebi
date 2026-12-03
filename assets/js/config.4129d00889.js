@@ -50,6 +50,18 @@ window.CEBI_CONFIG = {
   // --- 4. Correos automáticos de préstamo ---
   // Se configuran en Google Apps Script (apps-script/Correos.gs). Ver CONFIGURAR.md, sección 3.
 
+  // --- 6. Centro de investigación (OpenAlex) ---
+  // Desde 2026 OpenAlex pide una clave gratuita (1 USD de uso al día). Lo mejor es el puente
+  // apps-script/Investigacion.gs, que esconde la clave y guarda búsquedas repetidas.
+  // Opción rápida: pegar la clave en openalexKey (queda visible en el código).
+  investigacion: { proxyUrl: '', openalexKey: '' },
+
+  // --- 5. Música de fondo ---
+  // Vacío = música de dominio público incluida (Satie, Bach, Beethoven, Chopin, Glazunov).
+  // Para usar música propia libre de derechos, copia los .mp3 en la carpeta musica/ y lístalos:
+  // musica: [{ t: 'Título', a: 'Autor', src: 'musica/pieza.mp3', lic: 'Licencia' }],
+  musica: [],
+
   // Portadas y datos de libros desde la web (Open Library / Google Books)
   portadasWeb: true,
 

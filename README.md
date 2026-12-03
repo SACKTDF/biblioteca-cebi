@@ -8,4 +8,4 @@ Esta es una versión de demostración: las cuentas, los préstamos y los correos
 
 La versión institucional funciona con las cuentas Microsoft 365 del colegio y envía correos automáticos desde el buzón de la biblioteca.
 
-© 2026 Christian Montesdeoca. Todos los derechos reservados. Ver LICENSE.txt.
+Todos los derechos reservados. Ver LICENSE.txt.

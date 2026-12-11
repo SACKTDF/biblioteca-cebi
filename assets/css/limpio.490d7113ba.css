@@ -1,0 +1,25 @@
+/* Biblioteca CEBI · Interfaz más limpia.
+   Menos elementos a la vista a la vez, sin quitar ninguna función. Se carga después de styles.css. */
+
+/* El texto de bienvenida se lee mejor: una sombra suave a la izquierda separa el texto del 3D. */
+body.view-inicio .vignette {
+  background:
+    linear-gradient(90deg, rgba(3, 7, 14, .78) 0%, rgba(3, 7, 14, .5) 26%, rgba(3, 7, 14, 0) 46%),
+    radial-gradient(at 50% 46%, rgba(0, 0, 0, 0) 52%, rgba(3, 7, 14, .6) 100%);
+}
+
+/* Los números del menú inferior son atajos de teclado: se muestran solo al navegar con el teclado. */
+.dock button > kbd { opacity: 0; transition: opacity .2s; }
+.dock:has(:focus-visible) button > kbd { opacity: 1; }
+
+/* En la demo, «Datos ficticios» repetía lo que ya dice la etiqueta DEMOSTRACIÓN. */
+body.demo #sync.local { display: none; }
+
+/* La ayuda «Arrastra para girar» aparece solo al pasar el cursor por los controles de cámara. */
+.camctl .camhint { opacity: 0; transition: opacity .2s; }
+.camctl:hover .camhint, .camctl:focus-within .camhint { opacity: 1; }
+
+/* En pantallas bajas (portátiles de 13"), las cifras de la portada ocupan menos. */
+@media (max-height: 760px) {
+  body.view-inicio .hero-stats { transform: scale(.85); transform-origin: left bottom; }
+}
